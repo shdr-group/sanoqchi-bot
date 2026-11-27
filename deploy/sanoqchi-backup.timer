@@ -1,5 +1,5 @@
 [Unit]
-Description=Sanoqchi zaxira har kecha 03:30
+Description=Sanoqchi backup every night at 03:30
 
 [Timer]
 OnCalendar=*-*-* 03:30:00

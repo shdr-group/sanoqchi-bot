@@ -1,5 +1,5 @@
 [Unit]
-Description=Sanoqchi bot (guruhga kim nechta odam qo'shganini sanaydi)
+Description=Sanoqchi bot (counts who invited how many people to the group)
 After=network-online.target
 Wants=network-online.target
 
@@ -8,8 +8,8 @@ User=sanoqchi
 Group=sanoqchi
 WorkingDirectory=/srv/sanoqchi/app
 EnvironmentFile=/srv/sanoqchi/.env
-Environment=BAZA=/srv/sanoqchi/data/sanoqchi.db
-Environment=ZAXIRA=/srv/sanoqchi/zaxira
+Environment=DB_PATH=/srv/sanoqchi/data/sanoqchi.db
+Environment=BACKUP_DIR=/srv/sanoqchi/backups
 Environment=PYTHONUNBUFFERED=1
 ExecStart=/srv/sanoqchi/venv/bin/python bot.py
 Restart=always
@@ -18,7 +18,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/srv/sanoqchi/data /srv/sanoqchi/zaxira
+ReadWritePaths=/srv/sanoqchi/data /srv/sanoqchi/backups
 MemoryMax=200M
 
 [Install]

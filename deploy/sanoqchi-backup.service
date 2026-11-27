@@ -1,0 +1,7 @@
+[Unit]
+Description=Sanoqchi bot daily database backup (keeps 14 daily and 10 season copies)
+
+[Service]
+Type=oneshot
+User=sanoqchi
+ExecStart=/srv/sanoqchi/venv/bin/python -c "import sqlite3,datetime,glob,os;s='/srv/sanoqchi/data/sanoqchi.db';d='/srv/sanoqchi/backups/daily-'+datetime.date.today().isoformat()+'.db';os.path.exists(s) and sqlite3.connect(s).backup(sqlite3.connect(d));[os.remove(f) for f in sorted(glob.glob('/srv/sanoqchi/backups/daily-*.db'))[:-14]];[os.remove(f) for f in sorted(glob.glob('/srv/sanoqchi/backups/season-*.db'))[:-10]]"
