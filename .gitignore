@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+.env
+data/
+zaxira/
+*.db
+*.db-wal
+*.db-shm
+*.log

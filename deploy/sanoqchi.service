@@ -1,0 +1,25 @@
+[Unit]
+Description=Sanoqchi bot (guruhga kim nechta odam qo'shganini sanaydi)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=sanoqchi
+Group=sanoqchi
+WorkingDirectory=/srv/sanoqchi/app
+EnvironmentFile=/srv/sanoqchi/.env
+Environment=BAZA=/srv/sanoqchi/data/sanoqchi.db
+Environment=ZAXIRA=/srv/sanoqchi/zaxira
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/srv/sanoqchi/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/sanoqchi/data /srv/sanoqchi/zaxira
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target
