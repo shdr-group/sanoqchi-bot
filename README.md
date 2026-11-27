@@ -1,131 +1,110 @@
 # Sanoqchi bot
 
-Telegram guruhi uchun bot: **guruhga kim nechta odam qo'shganini sanaydi** va **a'zolar tashlagan reklamani o'chiradi**. O'zi hech qanday reklama tashlamaydi — kod ochiq, o'z serveringizda ishlaydi.
+A self-hosted Telegram group bot that **counts how many people each member has invited** and **deletes ads posted by members**. It never posts ads of its own: the code is open and it runs on your own server.
 
-Tayyor «sanoqchi» botlarning ko'pi guruhga o'z reklamasini yuboradi. Shu sababli o'zimiznikini yozdik va ulashyapmiz. Tanlov o'tkazadigan («kim ko'p odam qo'shsa — sovg'a»), guruhini reklamadan toza tutmoqchi bo'lgan har qanday guruh egasi uchun.
+Many ready-made invite-counter bots push their own advertising into the group. We wrote ours for that reason and are sharing it. It suits any group owner who runs "invite the most people and win a prize" contests or simply wants an ad-free group.
 
-## Imkoniyatlar
+*Sanoqchi* means "the counter" in Uzbek. The bot's messages and commands are in Uzbek (Latin script); the texts live in `bot.py` and are easy to translate.
 
-- **Ikki yo'l bilan qo'shish sanaladi:** kontaktlardan «Add» qilish va bot bergan **shaxsiy taklif havolasi** (`/mening`). Umumiy havola yoki guruhning ochiq nomi orqali kirganlar «o'zi kirgan» hisoblanadi.
-- **Hisobni aldash qiyin:** bitta odam bir mavsumda bir marta sanaladi. Chiqib, boshqa havola bilan qayta kirsa — baribir birinchi qo'shgan kishida qoladi. Chiqib ketgan odam hisobdan ayiriladi. O'zini o'zi qo'shish va botlar sanalmaydi.
-- **Reklama o'chiriladi:** havolalar (t.me, saytlar, matn ichiga yashirilgan linklar, tugmadagi linklar) va **kanal / guruh / bot** @nomlari. Oddiy odamni @ bilan chaqirish o'chirilmaydi. Adminlarning xabarlariga tegilmaydi. Tahrirlab qo'shilgan reklama ham ushlanadi.
-- **Oq ro'yxat:** o'z saytingiz va kanalingizni ruxsat etilganlar qatoriga qo'shasiz.
-- **Mavsumlar:** `/tozalash ha` hisobni noldan boshlaydi. Eski yozuvlar bazada qoladi, undan tashqari avval zaxira nusxa olinadi.
-- **Guruh toza qoladi:** buyruq va botning javobi 60 soniyadan keyin o'chadi (g'oliblar e'lonidan tashqari). Bir odam bir buyruqni 30 soniyada bir marta ishlata oladi.
-- **Bitta guruh:** bot faqat o'z guruhida ishlaydi, begona guruhga qo'shilsa o'zi chiqib ketadi.
+## Features
 
-## Buyruqlar
+- **Two ways of inviting are counted:** adding people from contacts ("Add member") and a **personal invite link** issued by the bot (`/mening`). People who join through a shared link or the group's public username count as "joined on their own".
+- **Hard to cheat:** each person is counted once per season. Leaving and re-joining through someone else's link keeps the original inviter. People who leave are subtracted. Self-invites and bots are ignored.
+- **Ads are removed:** links (t.me, websites, links hidden in text, button URLs) and @mentions of **channels, groups and bots**. Mentioning an ordinary person is allowed. Messages from admins are never touched. Ads added by editing a message are caught too.
+- **Allow-lists:** your own website and channel can be whitelisted.
+- **Seasons:** `/tozalash ha` restarts the scoreboard from zero. Old records stay in the database, and a backup copy is taken first.
+- **The group stays clean:** a command and the bot's reply are deleted after 60 seconds (except the winners announcement). One person can use a command once every 30 seconds.
+- **One group only:** the bot works in its own group and leaves any other group it is added to.
 
-| Buyruq | Nima qiladi | Kim |
+## Commands
+
+| Command | What it does | Who |
 |---|---|---|
-| `/mening` | Nechta odam qo'shganingiz va shaxsiy taklif havolangiz | hamma |
-| `/top` | Eng ko'p odam qo'shgan 10 kishi | hamma |
-| `/hisob` | Guruh bo'yicha umumiy hisob | hamma |
-| `/golib` | Birinchi 3 o'rinni e'lon qiladi (xabar guruhda qoladi) | admin |
-| `/tozalash ha` | Yangi mavsum: hisob noldan, eskisi zaxirada | admin |
-| `/yordam` | Qisqa yo'riqnoma | hamma |
+| `/mening` | How many people you have invited, plus your personal invite link | everyone |
+| `/top` | Top 10 inviters | everyone |
+| `/hisob` | Overall group statistics | everyone |
+| `/golib` | Announces the top 3 (the message stays in the group) | admins |
+| `/tozalash ha` | New season: scoreboard reset, old one backed up | admins |
+| `/yordam` | Short help | everyone |
 
-## Ishga tushirish
+## Getting started
 
-Kerak: Python 3.10 yoki yangisi (3.14 va aiogram 3.34 da sinalgan). Ubuntu / Debian'da buyruqlarni `python3` deb yozing va avval `sudo apt install python3-venv` qiling.
+Requires Python 3.10 or newer (tested on 3.14 with aiogram 3.34). On Ubuntu / Debian use `python3` in the commands below and run `sudo apt install python3-venv` first.
 
-1. Telegram'da [@BotFather](https://t.me/BotFather) orqali bot oching va tokenini oling. Bot guruhda admin bo'lgach hamma xabarni ko'radi; admin qilmasangiz reklamani ham, kirish-chiqishni ham ko'rmaydi.
-2. Kodni oling va sozlang:
+1. Create a bot with [@BotFather](https://t.me/BotFather) and copy its token.
+2. Get the code and configure it:
 
 ```bash
 git clone https://github.com/shdr-group/sanoqchi-bot.git && cd sanoqchi-bot
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                               # ichiga BOT_TOKEN ni yozing
+cp .env.example .env                               # put your BOT_TOKEN inside
 python bot.py
 ```
 
-3. Botni guruhga qo'shing va **admin** qiling. Ikki huquq kerak: **xabarlarni o'chirish** va **foydalanuvchilarni taklif qilish**.
+3. Add the bot to your group and make it an **admin** with two rights: **Delete messages** and **Invite users**. Without admin rights Telegram does not send it join / leave events or other members' messages.
 
-## Sozlamalar (`.env`)
+## Configuration (`.env`)
 
-| O'zgaruvchi | Nima |
+| Variable | Meaning |
 |---|---|
-| `BOT_TOKEN` | BotFather bergan token (majburiy) |
-| `GROUP_ID` | Guruh ID'si. Bo'sh qolsa, bot qo'shilgan **birinchi** guruhga bog'lanadi |
-| `OQ_DOMENLAR` | Havolasi o'chirilmaydigan saytlar, vergul bilan: `example.uz,example.com` |
-| `OQ_USERNAMELAR` | O'chirilmaydigan @nomlar, vergul bilan |
-| `BAZA` | Baza fayli (sukut bo'yicha `./data/sanoqchi.db`) |
-| `ZAXIRA` | Zaxira papkasi (sukut bo'yicha baza papkasining yonidagi `zaxira/`; `BAZA` ni o'zgartirsangiz, buni ham aniq yozing) |
+| `BOT_TOKEN` | Token from BotFather (required) |
+| `GROUP_ID` | Group ID. If empty, the bot binds to the **first** group it is added to |
+| `OQ_DOMENLAR` | Whitelisted domains, comma-separated: `example.uz,example.com` |
+| `OQ_USERNAMELAR` | Whitelisted @usernames, comma-separated, without `@` |
+| `BAZA` | Database file (default `./data/sanoqchi.db`) |
+| `ZAXIRA` | Backup folder (default: `zaxira/` next to the database folder; set it explicitly if you change `BAZA`) |
 
-**Diqqat — `GROUP_ID` ni yozib qo'ying.** U bo'sh bo'lsa, botingiz nomini bilgan begona odam uni sizdan oldin o'z guruhiga qo'shib, o'ziga bog'lab olishi mumkin. Guruh ID'sini bot jurnalidan topasiz: botni guruhga qo'shganingizda «Guruhga bog'landi: … (-100…)» degan qator chiqadi. Shu raqamni `.env` ga yozib, botni qayta ishga tushiring.
+**Important: set `GROUP_ID`.** While it is empty, a stranger who knows your bot's username can add it to their own group before you do and bind it there. You will find the ID in the bot's log: when you add the bot to your group it prints `Guruhga bog'landi: … (-100…)`. Put that number into `.env` and restart the bot.
 
-## Bilib qo'ying
+## Good to know
 
-- Bot **admin bo'lmasa**, Telegram unga kirish-chiqish hodisalarini umuman yubormaydi — sanoq ishlamaydi.
-- Bot qo'shilishidan **oldin** guruhga kirgan odamlar sanalmaydi.
-- Forward qilingan xabar ichida havola yoki kanal @nomi bo'lsa — o'chiriladi; havolasiz forward (masalan, kanaldan rasm) o'tib ketadi. «Kirdi / chiqdi» xizmat xabarlari o'chirilmaydi.
-- Soxta yoki ikkinchi akkauntlar ham «odam» bo'lib sanaladi — g'olibni e'lon qilishdan oldin ro'yxatni ko'zdan kechiring. Guruhdan chiqib ketgan kishining shaxsiy havolasi ishlashda davom etadi.
-- Guruh supergruppaga aylansa, uning ID'si o'zgaradi. Bot buni o'zi ushlaydi, lekin `.env` dagi `GROUP_ID` ni ham yangisiga almashtiring — aks holda qayta ishga tushganda eski ID'ga qaytadi.
-- Kimdir guruhni @nomlar bilan to'ldirib, Telegram cheklovini chaqirsa, bot shu paytda tekshira olmagan har qanday @nomli xabarni o'chiradi (oddiy odamni chaqirish ham vaqtincha o'chishi mumkin).
-- Reklama qoidalari sodda (havola va @nom). Ayyor spamchi rasm ichidagi yozuv, bo'sh joy bilan ajratilgan manzil yoki kam uchraydigan zonadagi sxemasiz sayt nomi orqali o'tib ketishi mumkin.
-- Bot a'zolarning Telegram ID'si, ismi va @nomini o'z bazasida saqlaydi. Baza va `.env` faylini hech kimga bermang.
+- If the bot is **not an admin**, counting does not work at all.
+- People who joined **before** the bot was added are not counted.
+- A forwarded message is deleted if it contains a link or a channel @mention; a forward without links (for example, a picture from a channel) passes. Join / leave service messages are not deleted.
+- Fake or second accounts count as people. Look through the list before announcing a winner. The personal link of someone who has left the group keeps working.
+- When a group is upgraded to a supergroup its ID changes. The bot handles this by itself, but update `GROUP_ID` in `.env` too, otherwise it goes back to the old ID on restart.
+- If someone floods the group with @mentions until Telegram rate-limits the bot, every @mention it cannot verify during that time is deleted (mentions of ordinary people may be removed temporarily).
+- The ad rules are simple (links and @mentions). A determined spammer can still get through with text inside an image, an address split by spaces, or a scheme-less domain in a rare zone.
+- The bot stores members' Telegram IDs, names and usernames in its database. Never share the database or the `.env` file.
 
-## Serverga joylash
+## Deploying to a server
 
-`deploy/` papkasida namunalar bor: systemd xizmati (alohida foydalanuvchi, cheklangan huquqlar), har kecha zaxira oladigan taymer (oxirgi 14 kunlik va oxirgi 10 ta mavsum nusxasi saqlanadi) va joylash skripti:
+The `deploy/` folder has examples: a systemd unit (dedicated user, restricted permissions), a nightly backup timer (keeps the last 14 daily copies and the last 10 season copies) and a deploy script:
 
 ```bash
-DEPLOY_HOST=root@sizning-server bash deploy/deploy.example.sh
+DEPLOY_HOST=root@your-server bash deploy/deploy.example.sh
 ```
 
-Skript `/srv/sanoqchi/{app,venv,data,zaxira,.env}` tuzilmasini yaratadi. Tokenni serverda `/srv/sanoqchi/.env` ga o'zingiz yozasiz.
+The script creates `/srv/sanoqchi/{app,venv,data,zaxira,.env}`. You write the token into `/srv/sanoqchi/.env` on the server yourself.
 
-## Testlar
+## Tests
 
 ```bash
 python -m unittest -v test_sanoqchi
 ```
 
-## Tuzilishi
+## Layout
 
-| Fayl | Nima |
+| File | What |
 |---|---|
-| `bot.py` | aiogram 3 handlerlari: buyruqlar, a'zolik hodisalari, reklama tekshiruvi |
-| `qoidalar.py` | Sof qoidalar: kirdi / chiqdi va kim qo'shganini aniqlash |
-| `reklama.py` | Sof qoidalar: havola va @nomlarni aniqlash, oq ro'yxat |
-| `db.py` | SQLite: `azo` (har a'zoning hozirgi holati), `hodisa` (o'chirilmaydigan tarix), shaxsiy havolalar, mavsumlar |
-| `test_sanoqchi.py` | Qoidalar va baza testlari |
-| `deploy/` | Serverga o'rnatish namunalari |
+| `bot.py` | aiogram 3 handlers: commands, membership events, ad check |
+| `qoidalar.py` | Pure rules: joined / left, and who invited whom |
+| `reklama.py` | Pure rules: detecting links and @mentions, allow-list |
+| `db.py` | SQLite: `azo` (current state of every member), `hodisa` (history, never deleted), personal links, seasons |
+| `test_sanoqchi.py` | Tests for the rules and the database |
+| `deploy/` | Server installation examples |
 
-Qoidalar Telegram'ga bog'liq bo'lmagan sof funksiyalar — o'zgartirsangiz, avval testini yozing.
+The rules are pure functions with no Telegram dependency. If you change one, write its test first.
 
-## Hissa qo'shish
+A few Uzbek names used in the code: `azo` — member, `hodisa` — event, `havola` — link, `reklama` — ad, `mavsum` — season, `zaxira` — backup, `guruh` — group, `qoidalar` — rules, `oq ro'yxat` — allow-list.
 
-Takliflar va tuzatishlar xush kelibsiz: issue oching yoki fork qilib pull request yuboring. `python -m unittest` o'tishi kerak. Matnlar toza o'zbek lotin yozuvida bo'lsin.
+## Contributing
 
-G'oyalar: bir nechta guruhni qo'llash, ruscha va inglizcha matnlar, haftalik avtomatik e'lon, reklama uchun ogohlantirish va vaqtincha yozishni cheklash.
+Suggestions and fixes are welcome: open an issue, or fork and send a pull request. `python -m unittest` must pass.
 
-## Litsenziya
+Ideas: support for several groups, Russian and English message texts, an automatic weekly announcement, warnings and temporary mutes for advertisers.
+
+## License
 
 [MIT](LICENSE) — Copyright (c) 2026 SHDR PARTS.
-
----
-
-## English
-
-**Sanoqchi** ("the counter") is a self-hosted Telegram group bot that **counts how many people each member has invited** and **deletes ads posted by members** — without posting any ads of its own, unlike many ready-made invite-counter bots.
-
-- Counts both "Add member" from contacts and per-user invite links issued by the bot (`/mening`).
-- Hard to cheat: each person is counted once per season, re-joining through another link keeps the original inviter, leavers are subtracted, self-invites and bots are ignored.
-- Removes links (t.me, websites, hidden text links, button URLs) and @mentions of channels, groups and bots; mentions of ordinary users and messages from admins are left alone. Domain and username allow-lists are supported.
-- Seasons (`/tozalash ha`) reset the scoreboard after taking a backup; history is never deleted.
-- Works in exactly one group and leaves any other group it is added to.
-
-Stack: Python ≥ 3.10, aiogram 3, SQLite. Bot messages are in Uzbek (Latin).
-
-```bash
-pip install -r requirements.txt
-cp .env.example .env     # set BOT_TOKEN, and GROUP_ID once you know it
-python bot.py
-python -m unittest -v test_sanoqchi
-```
-
-The bot must be a group admin with *Delete messages* and *Invite users* rights. Set `GROUP_ID` — otherwise the bot binds to the first group it is added to. Deployment examples (systemd unit, nightly backup timer) are in `deploy/`.
-
-Licensed under the [MIT License](LICENSE).
